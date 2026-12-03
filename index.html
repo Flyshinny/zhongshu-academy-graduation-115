@@ -48,6 +48,8 @@ tr.hl td{background:#fff1c9}
 .sch{font-size:15px}
 .sch div{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .sch div span:first-child{color:var(--red2);font-weight:700;white-space:nowrap;min-width:92px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:#fff;color:var(--red2);border:2px solid var(--red2);padding:8px 16px;font-size:18px}
 footer{text-align:center;font-size:13px;color:#9a8d82;margin-top:20px}
 </style>
 </head>
@@ -62,7 +64,7 @@ footer{text-align:center;font-size:13px;color:#9a8d82;margin-top:20px}
 <div class="card">
   <h2>🔍 輸入姓名查詢</h2>
   <form class="row" id="f" autocomplete="off">
-    <input id="q" placeholder="請輸入完整姓名" enterkeyhint="search">
+    <input id="q" placeholder="輸入姓名（打兩個字即可）" enterkeyhint="search">
     <button>查詢</button>
   </form>
   <div class="hint">領證代表、全勤、前三名、致詞代表 → 請至 <b>6 樓</b>報到</div>
@@ -129,11 +131,30 @@ sel.onchange = () => {
     <div class="note">若您是<b>領證代表、全勤、前三名</b>，請改至 <b>6 樓</b>報到，可用上方姓名查詢確認。</div>` : "";
 };
 
+const NAMES = Object.keys(P);
+function find(q){ return NAMES.filter(n => n.includes(q)); }
+function pick(n){ $("#q").value = n; show(n, true); }
+$("#q").addEventListener("input", () => {
+  const q = norm($("#q").value), r = $("#res");
+  if (q.length < 2) { r.innerHTML = ""; hl(""); return; }
+  const m = find(q);
+  if (P[q] || m.length === 1) show(P[q] ? q : m[0]);
+  else if (m.length > 1) { hl(""); r.innerHTML = `<div class="hint" style="margin-top:12px">找到 ${m.length} 位，請點選：</div><div class="chips">` +
+      m.map(n => `<button type="button" class="chip" data-n="${esc(n)}">${esc(n)}</button>`).join("") + `</div>`; }
+  else if (q.length >= 3) show(q);
+  else r.innerHTML = `<div class="hint" style="margin-top:12px">尚無符合的名字，請繼續輸入完整姓名…</div>`;
+});
+$("#res").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) pick(b.dataset.n); });
+
 $("#f").onsubmit = e => {
   e.preventDefault();
   const q = norm($("#q").value);
+  if (!q) { $("#res").innerHTML = ""; return; }
+  const m = find(q);
+  show(P[q] || m.length !== 1 ? q : m[0], true);
+};
+function show(q, scroll){
   const r = $("#res");
-  if (!q) { r.innerHTML = ""; return; }
   const list = P[q];
   if (list) {
     hl("六樓");
@@ -145,8 +166,8 @@ $("#f").onsubmit = e => {
     r.innerHTML = `<div class="floor alt" style="margin-top:14px"><div class="n">${esc(q)}</div><div class="big" style="font-size:26px;color:#fff">不在 6 樓名單</div><div class="sub">請依所屬分部樓層報到（下方選單查詢）</div></div>
       <div class="note">請確認姓名是否輸入完整、正確。點傳師請至 <b>1 樓</b>。</div>`;
   }
-  r.scrollIntoView({behavior: "smooth", block: "nearest"});
-};
+  if (scroll) r.scrollIntoView({behavior: "smooth", block: "nearest"});
+}
 </script>
 </body>
 </html>
