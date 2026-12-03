@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>結業典禮報到查詢｜基礎忠恕學院 115</title>
+<meta property="og:title" content="結業典禮報到查詢｜基礎忠恕學院 115">
+<meta property="og:description" content="12/13（日）初中高級部聯合結業典禮：輸入姓名查報到樓層">
+<meta property="og:image" content="cover.jpg">
+<link rel="icon" href="icon.png">
+<style>
+:root{--red:#8b1a1a;--red2:#b3261e;--cream:#fbf6ee;--gold:#f3d27a;--ink:#2b2320;--line:#e6dccb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+header{text-align:center;margin:8px 0 18px}
+header .s{color:var(--red);font-weight:700;letter-spacing:.1em;font-size:15px}
+header h1{margin:4px 0 6px;font-size:26px;color:var(--red);letter-spacing:.04em}
+header .d{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:3px 14px;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(139,26,26,.06)}
+.card h2{margin:0 0 10px;font-size:18px;color:var(--red)}
+.row{display:flex;gap:8px}
+input,select{flex:1;font:inherit;font-size:19px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--red2)}
+button{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;padding:0 20px;background:var(--red2);color:#fff;cursor:pointer}
+.hint{font-size:14px;color:#7a6d63;margin-top:8px}
+#res:empty{display:none}
+.floor{border-radius:16px;padding:18px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#b3261e,#7d1414)}
+.floor .n{font-size:20px;font-weight:700}
+.floor .big{font-size:52px;font-weight:900;line-height:1.1;margin:4px 0;color:var(--gold)}
+.floor .sub{font-size:15px;opacity:.92}
+.floor.alt{background:linear-gradient(135deg,#5b6b7c,#3c4855)}
+.item{border:1px solid var(--line);border-left:6px solid var(--red2);border-radius:12px;padding:10px 12px;margin-top:10px;background:#fffdf9}
+.item.cert{border-left-color:#c58b12}
+.item.att{border-left-color:#2e7d5b}
+.item.speech{border-left-color:#5a4fb0}
+.item .t{font-weight:800;font-size:18px}
+.item .c{font-size:15px;color:#5c514a}
+.item .w{font-size:15px;margin-top:2px}
+.item .w b{color:var(--red2)}
+.note{background:#fff6dd;border:1px solid #f0dc9d;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--red);color:#fff;white-space:nowrap}
+td:first-child{font-weight:800;color:var(--red);white-space:nowrap;background:#fbf3e6}
+tr.hl td{background:#fff1c9}
+.sch{font-size:15px}
+.sch div{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.sch div span:first-child{color:var(--red2);font-weight:700;white-space:nowrap;min-width:92px}
+footer{text-align:center;font-size:13px;color:#9a8d82;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="s">基礎忠恕學院</div>
+  <h1>結業典禮報到查詢</h1>
+  <span class="d">115 年 12 月 13 日（日）08:30 報到</span>
+</header>
+
+<div class="card">
+  <h2>🔍 輸入姓名查詢</h2>
+  <form class="row" id="f" autocomplete="off">
+    <input id="q" placeholder="請輸入完整姓名" enterkeyhint="search">
+    <button>查詢</button>
+  </form>
+  <div class="hint">領證代表、全勤、前三名、致詞代表 → 請至 <b>6 樓</b>報到</div>
+  <div id="res"></div>
+</div>
+
+<div class="card">
+  <h2>🏢 依分部查報到樓層</h2>
+  <select id="br">
+    <option value="">— 選擇分部 —</option>
+  </select>
+  <div id="bres"></div>
+</div>
+
+<div class="card">
+  <h2>各分部報到樓層</h2>
+  <table id="ft">
+    <tr><th>樓層</th><th>報到對象</th></tr>
+  </table>
+</div>
+
+<div class="card sch">
+  <h2>典禮流程（6 樓會場）</h2>
+  <div><span>08:30–09:00</span><span>結業生報到（4、5 樓報到後至 6 樓就座）</span></div>
+  <div><span>09:00–09:25</span><span>結業歌教唱、參駕</span></div>
+  <div><span>09:25–10:35</span><span>專題：渡人成全的方法與質感</span></div>
+  <div><span>10:35–10:50</span><span>頒發高級部結業證書</span></div>
+  <div><span>10:50–10:55</span><span>頒發中級部結業證書</span></div>
+  <div><span>10:55–11:00</span><span>頒發中級部全勤獎</span></div>
+  <div><span>11:00–11:05</span><span>頒發初級部結業證書</span></div>
+  <div><span>11:05–11:10</span><span>頒發初級部全勤獎</span></div>
+  <div><span>11:10–11:25</span><span>頒發初/中級部第一、二、三名</span></div>
+  <div><span>11:25–11:35</span><span>致賀詞、致謝詞</span></div>
+  <div><span>11:35–12:00</span><span>唱班歌、結業歌、禮成、合照</span></div>
+  <div><span>12:00–13:00</span><span>午餐：初、中級部 4 樓；高級部、志工、韓文班 5 樓</span></div>
+</div>
+
+<footer>基礎忠恕學院 115 年度初中高級部聯合結業典禮</footer>
+</div>
+
+<script>
+const P = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyLmnZzkv6Hos6IiOiBbeyJrIjogImNlcnQiLCAidCI6ICLpoJjorYnku6PooagiLCAiYyI6ICLms5Xmlr3lrbjns7sg6auY57Sa6YOoIDIwMjLmnJ8iLCAidyI6ICIxMDozNSIsICJkIjogIuS7o+ihqOePree0muS4iuWPsOmgmOWPlue1kOalreitieabuCJ9XSwgIuWKiea3keiKrCI6IFt7ImsiOiAiY2VydCIsICJ0IjogIumgmOitieS7o+ihqCIsICJjIjogIuWfuumahiDliJ3ntJrpg6ggMzPmnJ8iLCAidyI6ICIxMTowMCIsICJkIjogIuS7o+ihqOePree0muS4iuWPsOmgmOWPlue1kOalreitieabuCJ9XSwgIuipueeip+mzsyI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5Z+66ZqGIOWInee0mumDqCAzM+acnyIsICJ3IjogIjExOjA1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn0sIHsiayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWfuumahiDliJ3ntJrpg6ggMzPmnJ8iLCAidyI6ICIxMToxMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuewoem6l+WQmyI6IFt7ImsiOiAiY2VydCIsICJ0IjogIumgmOitieS7o+ihqCIsICJjIjogIuWfuumahiDkuK3ntJrpg6ggMjfmnJ8o5YGH5pelKSIsICJ3IjogIjEwOjUwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In0sIHsiayI6ICJyYW5rIiwgInQiOiAi56ys5LiJ5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWfuumahiDkuK3ntJrpg6ggMjfmnJ8o5YGH5pelKSIsICJ3IjogIjExOjIwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5by15Yex6LK/IjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWfuumahiDkuK3ntJrpg6ggMjfmnJ8o5YGH5pelKSIsICJ3IjogIjExOjEwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5by16IKH5YexIjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LqM5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWfuumahiDkuK3ntJrpg6ggMjfmnJ8o5YGH5pelKSIsICJ3IjogIjExOjE1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6buD55Cu5paHIjogW3siayI6ICJjZXJ0IiwgInQiOiAi6aCY6K2J5Luj6KGoIiwgImMiOiAi5Z+66ZqGIOS4ree0mumDqCAyN+acnyjlubPml6UpIiwgInciOiAiMTA6NTAiLCAiZCI6ICLku6Pooajnj63ntJrkuIrlj7DpoJjlj5bntZDmpa3orYnmm7gifSwgeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuozlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5Z+66ZqGIOS4ree0mumDqCAyN+acnyjlubPml6UpIiwgInciOiAiMTE6MTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLolKHnnb/pnZIiOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuIDlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5Z+66ZqGIOS4ree0mumDqCAyN+acnyjlubPml6UpIiwgInciOiAiMTE6MTAiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLmnpfnp4Dljb8iOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuInlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5Z+66ZqGIOS4ree0mumDqCAyN+acnyjlubPml6UpIiwgInciOiAiMTE6MjAiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLpu4PmuZjlrrkiOiBbeyJrIjogImNlcnQiLCAidCI6ICLpoJjorYnku6PooagiLCAiYyI6ICLln7rpmoYg5Lit57Sa6YOoIDI45pyfKOWBh+aXpSkiLCAidyI6ICIxMDo1MCIsICJkIjogIuS7o+ihqOePree0muS4iuWPsOmgmOWPlue1kOalreitieabuCJ9LCB7ImsiOiAicmFuayIsICJ0IjogIuesrOS4gOWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLln7rpmoYg5Lit57Sa6YOoIDI45pyfKOWBh+aXpSkiLCAidyI6ICIxMToxMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuadjuWci+m1rCI6IFt7ImsiOiAicmFuayIsICJ0IjogIuesrOS6jOWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLln7rpmoYg5Lit57Sa6YOoIDI45pyfKOWBh+aXpSkiLCAidyI6ICIxMToxNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIueOi+aVj+S7siI6IFt7ImsiOiAiY2VydCIsICJ0IjogIumgmOitieS7o+ihqCIsICJjIjogIuWfuumahiDkuK3ntJrpg6ggMjjmnJ8o5bmz5pelKSIsICJ3IjogIjEwOjUwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In0sIHsiayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLln7rpmoYg5Lit57Sa6YOoIDI45pyfKOW5s+aXpSkiLCAidyI6ICIxMDo1NSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuWQs+eOsueQpiI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5Z+66ZqGIOS4ree0mumDqCAyOOacnyjlubPml6UpIiwgInciOiAiMTA6NTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifSwgeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuIDlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5Z+66ZqGIOS4ree0mumDqCAyOOacnyjlubPml6UpIiwgInciOiAiMTE6MTAiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLpn5zlloTosrQiOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuozlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5Z+66ZqGIOS4ree0mumDqCAyOOacnyjlubPml6UpIiwgInciOiAiMTE6MTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLnsKHogoXlhY0iOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuInlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5Z+66ZqGIOS4ree0mumDqCAyOOacnyjlubPml6UpIiwgInciOiAiMTE6MjAiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLmnpfptrTluq0iOiBbeyJrIjogImNlcnQiLCAidCI6ICLpoJjorYnku6PooagiLCAiYyI6ICLlpKnmg6Ag5Lit57Sa6YOoIOW/oOW+tyIsICJ3IjogIjEwOjUwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In1dLCAi5ZGC57S55ZCMIjogW3siayI6ICJjZXJ0IiwgInQiOiAi6aCY6K2J5Luj6KGoIiwgImMiOiAi5Y+w5YyXIOWInee0mumDqCAyNCYyMeacnyIsICJ3IjogIjExOjAwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In1dLCAi5p6X5paH5rKzIjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWPsOWMlyDliJ3ntJrpg6ggMjQmMjHmnJ8iLCAidyI6ICIxMToxMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuiDoeeRi+W6rSI6IFt7ImsiOiAicmFuayIsICJ0IjogIuesrOS6jOWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLlj7DljJcg5Yid57Sa6YOoIDI0JjIx5pyfIiwgInciOiAiMTE6MTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLlkLPoip3lrpwiOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuInlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5Y+w5YyXIOWInee0mumDqCAyNCYyMeacnyIsICJ3IjogIjExOjIwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5ri46ZuF55CqIjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlj7DljJcg5Yid57Sa6YOoIDI0JjIx5pyfIiwgInciOiAiMTE6MDUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLnjovmpZrpiJ4iOiBbeyJrIjogImNlcnQiLCAidCI6ICLpoJjorYnku6PooagiLCAiYyI6ICLlj7DljJcg5Lit57Sa6YOoIDIz5pyfIiwgInciOiAiMTA6NTAiLCAiZCI6ICLku6Pooajnj63ntJrkuIrlj7DpoJjlj5bntZDmpa3orYnmm7gifV0sICLmm77mt5HokI0iOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuIDlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5Y+w5YyXIOS4ree0mumDqCAyM+acnyIsICJ3IjogIjExOjEwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn0sIHsiayI6ICJzcGVlY2giLCAidCI6ICLoh7TorJ3oqZ4iLCAiYyI6ICLlj7DljJfliIbpg6gg5Lit57Sa6YOoIiwgInciOiAiMTE6MzAiLCAiZCI6ICLntZDmpa3nlJ/ku6PooajkuIrlj7Doh7TorJ3oqZ4ifV0sICLnjovmganomK0iOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuozlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5Y+w5YyXIOS4ree0mumDqCAyM+acnyIsICJ3IjogIjExOjE1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5ZCz576/5Z2HIjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiJ5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWPsOWMlyDkuK3ntJrpg6ggMjPmnJ8iLCAidyI6ICIxMToyMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIum7g+aYjuS7gSI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5Y+w5YyXIOS4ree0mumDqCAyM+acnyIsICJ3IjogIjEwOjU1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6Kyd6IKy6L6wIjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlj7DljJcg5Lit57Sa6YOoIDIz5pyfIiwgInciOiAiMTA6NTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLorJ3np4Dnvo4iOiBbeyJrIjogImF0dCIsICJ0IjogIuWFqOWLpOeNjiIsICJjIjogIuWPsOWMlyDkuK3ntJrpg6ggMjPmnJ8iLCAidyI6ICIxMDo1NSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuadjum6l+WNvyI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5Y+w5YyXIOS4ree0mumDqCAyM+acnyIsICJ3IjogIjEwOjU1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6Zmz5rmY5am3IjogW3siayI6ICJjZXJ0IiwgInQiOiAi6aCY6K2J5Luj6KGoIiwgImMiOiAi5LiJ6YeNIOWInee0mumDqCAyNuacnyIsICJ3IjogIjExOjAwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In1dLCAi5p2O5L2z5qyjIjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuS4iemHjSDliJ3ntJrpg6ggMjbmnJ8iLCAidyI6ICIxMToxMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuadjuiyq+W8mCI6IFt7ImsiOiAicmFuayIsICJ0IjogIuesrOS6jOWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLkuInph40g5Yid57Sa6YOoIDI25pyfIiwgInciOiAiMTE6MTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLpmbPliq3ntrEiOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuInlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5LiJ6YeNIOWInee0mumDqCAyNuacnyIsICJ3IjogIjExOjIwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5L2V5bu65q2jIjogW3siayI6ICJjZXJ0IiwgInQiOiAi6aCY6K2J5Luj6KGoIiwgImMiOiAi5LiJ6YeNIOS4ree0mumDqCAyMuacnyIsICJ3IjogIjEwOjUwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In1dLCAi6JiH6YeR5b63IjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuS4iemHjSDkuK3ntJrpg6ggMjLmnJ8iLCAidyI6ICIxMToxMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuiRiee+juWQnyI6IFt7ImsiOiAicmFuayIsICJ0IjogIuesrOS6jOWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLkuInph40g5Lit57Sa6YOoIDIy5pyfIiwgInciOiAiMTE6MTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLpq5jmlrDlqbciOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuInlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5LiJ6YeNIOS4ree0mumDqCAyMuacnyIsICJ3IjogIjExOjIwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5buW5b636LydIjogW3siayI6ICJjZXJ0IiwgInQiOiAi6aCY6K2J5Luj6KGoIiwgImMiOiAi5aSp5a6aIOWInee0mumDqCAyMuacnyIsICJ3IjogIjExOjAwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In1dLCAi5ZGC5YSA6Z+7IjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWkqeWumiDliJ3ntJrpg6ggMjLmnJ8iLCAidyI6ICIxMToxMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIueOi+iiiOmRqyI6IFt7ImsiOiAicmFuayIsICJ0IjogIuesrOS6jOWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLlpKnlrpog5Yid57Sa6YOoIDIy5pyfIiwgInciOiAiMTE6MTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLpoY/muZjlhJIiOiBbeyJrIjogImF0dCIsICJ0IjogIuWFqOWLpOeNjiIsICJjIjogIuWkqeWumiDliJ3ntJrpg6ggMjLmnJ8iLCAidyI6ICIxMTowNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9LCB7ImsiOiAicmFuayIsICJ0IjogIuesrOS4ieWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLlpKnlrpog5Yid57Sa6YOoIDIy5pyfIiwgInciOiAiMTE6MjAiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLmnY7mt5Hnj6AiOiBbeyJrIjogImF0dCIsICJ0IjogIuWFqOWLpOeNjiIsICJjIjogIuWkqeWumiDliJ3ntJrpg6ggMjLmnJ8iLCAidyI6ICIxMTowNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuaxn+S6ruWdhyI6IFt7ImsiOiAiY2VydCIsICJ0IjogIumgmOitieS7o+ihqCIsICJjIjogIuWkqeWumiDkuK3ntJrpg6ggN+acnyIsICJ3IjogIjEwOjUwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In1dLCAi6a2P6Yi65bqtIjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWkqeWumiDkuK3ntJrpg6ggN+acnyIsICJ3IjogIjExOjEwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6YSt5pyIIjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LqM5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWkqeWumiDkuK3ntJrpg6ggN+acnyIsICJ3IjogIjExOjE1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6K2a5oOg6Iq4IjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiJ5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWkqeWumiDkuK3ntJrpg6ggN+acnyIsICJ3IjogIjExOjIwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6LO05om/5q+FIjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiJ5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWkqeWumiDkuK3ntJrpg6ggN+acnyIsICJ3IjogIjExOjIwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6Zmz6YCy6LOiIjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlpKnlrpog5Lit57Sa6YOoIDfmnJ8iLCAidyI6ICIxMDo1NSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuadjueRnuaYjiI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5aSp5a6aIOS4ree0mumDqCA35pyfIiwgInciOiAiMTA6NTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLlionlrrbpipgiOiBbeyJrIjogImF0dCIsICJ0IjogIuWFqOWLpOeNjiIsICJjIjogIuWkqeWumiDkuK3ntJrpg6ggN+acnyIsICJ3IjogIjEwOjU1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi546L5reR6I+vIjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlpKnlrpog5Lit57Sa6YOoIDfmnJ8iLCAidyI6ICIxMDo1NSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuiRo+mZs+eyiSI6IFt7ImsiOiAiY2VydCIsICJ0IjogIumgmOitieS7o+ihqCIsICJjIjogIuWFqOecnyDliJ3ntJrpg6ggNDTmnJ8iLCAidyI6ICIxMTowMCIsICJkIjogIuS7o+ihqOePree0muS4iuWPsOmgmOWPlue1kOalreitieabuCJ9XSwgIualiuWBieaIkCI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5YWo55yfIOWInee0mumDqCA0NOacnyIsICJ3IjogIjExOjA1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn0sIHsiayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWFqOecnyDliJ3ntJrpg6ggNDTmnJ8iLCAidyI6ICIxMToxMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuael+a3keaihSI6IFt7ImsiOiAicmFuayIsICJ0IjogIuesrOS6jOWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLlhajnnJ8g5Yid57Sa6YOoIDQ05pyfIiwgInciOiAiMTE6MTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLmooHmt5HojLkiOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuInlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5YWo55yfIOWInee0mumDqCA0NOacnyIsICJ3IjogIjExOjIwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5ZCz5oub5rK7IjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlhajnnJ8g5Yid57Sa6YOoIDQ05pyfIiwgInciOiAiMTE6MDUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLmsojogrLlvrciOiBbeyJrIjogImNlcnQiLCAidCI6ICLpoJjorYnku6PooagiLCAiYyI6ICLkuK3lo6Ig5Yid57Sa6YOoIDHmnJ8o6YCx5pelKSIsICJ3IjogIjExOjAwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In0sIHsiayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuS4reWjoiDliJ3ntJrpg6ggMeacnyjpgLHml6UpIiwgInciOiAiMTE6MTAiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLlionmgKHlqbciOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuozlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5Lit5aOiIOWInee0mumDqCAx5pyfKOmAseaXpSkiLCAidyI6ICIxMToxNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIumEp+a3keiKrCI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5Lit5aOiIOWInee0mumDqCAx5pyfKOmAseaXpSkiLCAidyI6ICIxMTowNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9LCB7ImsiOiAicmFuayIsICJ0IjogIuesrOS4ieWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLkuK3lo6Ig5Yid57Sa6YOoIDHmnJ8o6YCx5pelKSIsICJ3IjogIjExOjIwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5rqr6Iic5YSEIjogW3siayI6ICJjZXJ0IiwgInQiOiAi6aCY6K2J5Luj6KGoIiwgImMiOiAi5Lit5aOiIOWInee0mumDqCAzNeacnyIsICJ3IjogIjExOjAwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In1dLCAi6YOt6IGw5piOIjogW3siayI6ICJjZXJ0IiwgInQiOiAi6aCY6K2J5Luj6KGoIiwgImMiOiAi5Lit5aOiIOS4ree0mumDqCAyMDI25pyfIiwgInciOiAiMTA6NTAiLCAiZCI6ICLku6Pooajnj63ntJrkuIrlj7DpoJjlj5bntZDmpa3orYnmm7gifV0sICLmnpfmpq7nmbwiOiBbeyJrIjogImNlcnQiLCAidCI6ICLpoJjorYnku6PooagiLCAiYyI6ICLlhYnovJ0g5Yid57Sa6YOoIDMz5pyfIiwgInciOiAiMTE6MDAiLCAiZCI6ICLku6Pooajnj63ntJrkuIrlj7DpoJjlj5bntZDmpa3orYnmm7gifSwgeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuozlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5YWJ6LydIOWInee0mumDqCAzM+acnyIsICJ3IjogIjExOjE1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5L2V56eA6ZuyIjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlhYnovJ0g5Yid57Sa6YOoIDMz5pyfIiwgInciOiAiMTE6MDUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifSwgeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuIDlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5YWJ6LydIOWInee0mumDqCAzM+acnyIsICJ3IjogIjExOjEwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6Zmz55m45ZCNIjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiJ5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWFiei8nSDliJ3ntJrpg6ggMzPmnJ8iLCAidyI6ICIxMToyMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuadjuWci+awuCI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5YWJ6LydIOWInee0mumDqCAzM+acnyIsICJ3IjogIjExOjA1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5YqJ56uL5ZyLIjogW3siayI6ICJjZXJ0IiwgInQiOiAi6aCY6K2J5Luj6KGoIiwgImMiOiAi5aSp572hIOWInee0mumDqCAx5pyfIiwgInciOiAiMTE6MDAiLCAiZCI6ICLku6Pooajnj63ntJrkuIrlj7DpoJjlj5bntZDmpa3orYnmm7gifSwgeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuInlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5aSp572hIOWInee0mumDqCAx5pyfIiwgInciOiAiMTE6MjAiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLmnpfntagiOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuIDlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5aSp572hIOWInee0mumDqCAx5pyfIiwgInciOiAiMTE6MTAiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLpu4PlhanlnIsiOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuozlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5aSp572hIOWInee0mumDqCAx5pyfIiwgInciOiAiMTE6MTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLpmbPnnb/ms7AiOiBbeyJrIjogImNlcnQiLCAidCI6ICLpoJjorYnku6PooagiLCAiYyI6ICLlrbjnlYwg5Yid57Sa6YOoIDMx5pyfIiwgInciOiAiMTE6MDAiLCAiZCI6ICLku6Pooajnj63ntJrkuIrlj7DpoJjlj5bntZDmpa3orYnmm7gifV0sICLpp7HlhqDlu7ciOiBbeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuIDlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5a2455WMIOWInee0mumDqCAzMeacnyIsICJ3IjogIjExOjEwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5p6X57at5a+sIjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LqM5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWtuOeVjCDliJ3ntJrpg6ggMzHmnJ8iLCAidyI6ICIxMToxNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIumDreaYjuiTgSI6IFt7ImsiOiAicmFuayIsICJ0IjogIuesrOS4ieWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLlrbjnlYwg5Yid57Sa6YOoIDMx5pyfIiwgInciOiAiMTE6MjAiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLpmbPlh73np4AiOiBbeyJrIjogImNlcnQiLCAidCI6ICLpoJjorYnku6PooagiLCAiYyI6ICLlpKnpoIYg5Yid57Sa6YOoIDIy5pyfIiwgInciOiAiMTE6MDAiLCAiZCI6ICLku6Pooajnj63ntJrkuIrlj7DpoJjlj5bntZDmpa3orYnmm7gifSwgeyJrIjogImF0dCIsICJ0IjogIuWFqOWLpOeNjiIsICJjIjogIuWkqemghiDliJ3ntJrpg6ggMjLmnJ8iLCAidyI6ICIxMTowNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIumZs+aAoemdnCI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5aSp6aCGIOWInee0mumDqCAyMuacnyIsICJ3IjogIjExOjA1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn0sIHsiayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWkqemghiDliJ3ntJrpg6ggMjLmnJ8iLCAidyI6ICIxMToxMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIualiumbheetkSI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5aSp6aCGIOWInee0mumDqCAyMuacnyIsICJ3IjogIjExOjA1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn0sIHsiayI6ICJyYW5rIiwgInQiOiAi56ys5LqM5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWkqemghiDliJ3ntJrpg6ggMjLmnJ8iLCAidyI6ICIxMToxNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuiUoem6l+mbryI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5aSp6aCGIOWInee0mumDqCAyMuacnyIsICJ3IjogIjExOjA1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn0sIHsiayI6ICJyYW5rIiwgInQiOiAi56ys5LiJ5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWkqemghiDliJ3ntJrpg6ggMjLmnJ8iLCAidyI6ICIxMToyMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIum7g+iBluWHsSI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5aSp6aCGIOWInee0mumDqCAyMuacnyIsICJ3IjogIjExOjA1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6YSt5aCq6ae/IjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlpKnpoIYg5Yid57Sa6YOoIDIy5pyfIiwgInciOiAiMTE6MDUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLlvLXoqannkKYiOiBbeyJrIjogImF0dCIsICJ0IjogIuWFqOWLpOeNjiIsICJjIjogIuWkqemghiDliJ3ntJrpg6ggMjLmnJ8iLCAidyI6ICIxMTowNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuWKiee+v+WdhyI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5aSp6aCGIOWInee0mumDqCAyMuacnyIsICJ3IjogIjExOjA1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6Kix6Iqv5q+TIjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlpKnpoIYg5Yid57Sa6YOoIDIy5pyfIiwgInciOiAiMTE6MDUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLolKHkvp3ovrAiOiBbeyJrIjogImF0dCIsICJ0IjogIuWFqOWLpOeNjiIsICJjIjogIuWkqemghiDliJ3ntJrpg6ggMjLmnJ8iLCAidyI6ICIxMTowNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuWQs+aUv+i8nSI6IFt7ImsiOiAiY2VydCIsICJ0IjogIumgmOitieS7o+ihqCIsICJjIjogIuWkp+WFieWvuiDliJ3ntJrpg6ggMeacnyIsICJ3IjogIjExOjAwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In1dLCAi6buD56eA5bCNIjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlpKflhYnlr7og5Yid57Sa6YOoIDHmnJ8iLCAidyI6ICIxMTowNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9LCB7ImsiOiAicmFuayIsICJ0IjogIuesrOS4gOWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLlpKflhYnlr7og5Yid57Sa6YOoIDHmnJ8iLCAidyI6ICIxMToxMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuael+S/iuaXrSI6IFt7ImsiOiAicmFuayIsICJ0IjogIuesrOS6jOWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLlpKflhYnlr7og5Yid57Sa6YOoIDHmnJ8iLCAidyI6ICIxMToxNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIumZs+S/oeiHsyI6IFt7ImsiOiAicmFuayIsICJ0IjogIuesrOS4ieWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLlpKflhYnlr7og5Yid57Sa6YOoIDHmnJ8iLCAidyI6ICIxMToyMCIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuWQs+engOiYrSI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5aSn5YWJ5a+6IOWInee0mumDqCAx5pyfIiwgInciOiAiMTE6MDUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLorJ3nvo7luIIiOiBbeyJrIjogImF0dCIsICJ0IjogIuWFqOWLpOeNjiIsICJjIjogIuWkp+WFieWvuiDliJ3ntJrpg6ggMeacnyIsICJ3IjogIjExOjA1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi6JSh6Yym6ZuyIjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlpKflhYnlr7og5Yid57Sa6YOoIDHmnJ8iLCAidyI6ICIxMTowNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIumZs+e+juWckyI6IFt7ImsiOiAiY2VydCIsICJ0IjogIumgmOitieS7o+ihqCIsICJjIjogIuWunOiYrSDkuK3ntJrpg6ggNuacnyIsICJ3IjogIjEwOjUwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In1dLCAi5ri45pil546JIjogW3siayI6ICJyYW5rIiwgInQiOiAi56ys5LiA5ZCNIOaIkOe4vuWEqueVsOeNjiIsICJjIjogIuWunOiYrSDkuK3ntJrpg6ggNuacnyIsICJ3IjogIjExOjEwIiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi5buW6bqX546JIjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlrpzomK0g5Lit57Sa6YOoIDbmnJ8iLCAidyI6ICIxMDo1NSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9LCB7ImsiOiAicmFuayIsICJ0IjogIuesrOS6jOWQjSDmiJDnuL7lhKrnlbDnjY4iLCAiYyI6ICLlrpzomK0g5Lit57Sa6YOoIDbmnJ8iLCAidyI6ICIxMToxNSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIuiOiue0mOePjSI6IFt7ImsiOiAiYXR0IiwgInQiOiAi5YWo5Yuk542OIiwgImMiOiAi5a6c6JitIOS4ree0mumDqCA25pyfIiwgInciOiAiMTA6NTUiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifSwgeyJrIjogInJhbmsiLCAidCI6ICLnrKzkuInlkI0g5oiQ57i+5YSq55Ww542OIiwgImMiOiAi5a6c6JitIOS4ree0mumDqCA25pyfIiwgInciOiAiMTE6MjAiLCAiZCI6ICLlhajpq5TkuIrlj7Dlj5fnjY4ifV0sICLpmbPph4fmqLoiOiBbeyJrIjogImF0dCIsICJ0IjogIuWFqOWLpOeNjiIsICJjIjogIuWunOiYrSDkuK3ntJrpg6ggNuacnyIsICJ3IjogIjEwOjU1IiwgImQiOiAi5YWo6auU5LiK5Y+w5Y+X542OIn1dLCAi55un5re76LKhIjogW3siayI6ICJhdHQiLCAidCI6ICLlhajli6TnjY4iLCAiYyI6ICLlrpzomK0g5Lit57Sa6YOoIDbmnJ8iLCAidyI6ICIxMDo1NSIsICJkIjogIuWFqOmrlOS4iuWPsOWPl+eNjiJ9XSwgIumZs+aAoee2viI6IFt7ImsiOiAiY2VydCIsICJ0IjogIumgmOitieS7o+ihqCIsICJjIjogIuerueWNlyDliJ3ntJrpg6ggMuacnyIsICJ3IjogIjExOjAwIiwgImQiOiAi5Luj6KGo54+t57Sa5LiK5Y+w6aCY5Y+W57WQ5qWt6K2J5pu4In1dLCAi5L2V5oCh54+jIjogW3siayI6ICJzcGVlY2giLCAidCI6ICLoh7Tos4DoqZ4iLCAiYyI6ICLpq5jntJrpg6gg6KGM5pS/5a2457O7IiwgInciOiAiMTE6MjUiLCAiZCI6ICLlnKjmoKHnlJ/ku6PooajkuIrlj7Doh7Tos4DoqZ4ifV19"), c => c.charCodeAt(0))));
+const FLOORS = [
+  ["一樓", "各分部點傳師", ["點傳師"]],
+  ["四樓", "基隆、三重、中壢、光輝、竹南、全真、天罡、學界", ["基隆","三重","中壢","光輝","竹南","全真","天罡","學界"]],
+  ["五樓", "高級部 2022 期法施學系、天惠、台北、天定、天順、宜蘭、大光寺", ["高級部 2022 期法施學系","天惠","台北","天定","天順","宜蘭","大光寺"]],
+  ["六樓", "領結業證書、全勤、前三名", []],
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.replace(/[\s　*＊]/g, "").replace(/臺/g, "台");
+
+const ft = $("#ft"), sel = $("#br");
+FLOORS.forEach(([f, txt, brs]) => {
+  ft.insertAdjacentHTML("beforeend", `<tr data-f="${f}"><td>${f}</td><td>${esc(txt)}</td></tr>`);
+  brs.forEach(b => sel.insertAdjacentHTML("beforeend", `<option value="${f}">${esc(b)}</option>`));
+});
+function hl(f){ ft.querySelectorAll("tr").forEach(tr => tr.classList.toggle("hl", tr.dataset.f === f)); }
+
+sel.onchange = () => {
+  const f = sel.value, b = sel.options[sel.selectedIndex].text;
+  hl(f);
+  $("#bres").innerHTML = f ? `<div class="floor alt" style="margin-top:12px"><div class="n">${esc(b)}</div><div class="big">${f}</div><div class="sub">報到後請至 6 樓會場就座</div></div>
+    <div class="note">若您是<b>領證代表、全勤、前三名</b>，請改至 <b>6 樓</b>報到，可用上方姓名查詢確認。</div>` : "";
+};
+
+$("#f").onsubmit = e => {
+  e.preventDefault();
+  const q = norm($("#q").value);
+  const r = $("#res");
+  if (!q) { r.innerHTML = ""; return; }
+  const list = P[q];
+  if (list) {
+    hl("六樓");
+    r.innerHTML = `<div class="floor" style="margin-top:14px"><div class="n">${esc(q)} 學長</div><div class="big">6 樓</div><div class="sub">請直接至 6 樓報到</div></div>` +
+      list.map(x => `<div class="item ${x.k}"><div class="t">${esc(x.t)}</div><div class="c">${esc(x.c)}</div><div class="w">${x.w ? `約 <b>${x.w}</b> 上台・` : ""}${esc(x.d)}</div></div>`).join("") +
+      `<div class="note">上台時間以現場司儀唱名為準。</div>`;
+  } else {
+    hl("");
+    r.innerHTML = `<div class="floor alt" style="margin-top:14px"><div class="n">${esc(q)}</div><div class="big" style="font-size:26px;color:#fff">不在 6 樓名單</div><div class="sub">請依所屬分部樓層報到（下方選單查詢）</div></div>
+      <div class="note">請確認姓名是否輸入完整、正確。點傳師請至 <b>1 樓</b>。</div>`;
+  }
+  r.scrollIntoView({behavior: "smooth", block: "nearest"});
+};
+</script>
+</body>
+</html>
