@@ -67,11 +67,11 @@ footer{text-align:center;font-size:13px;color:#9a8d82;margin-top:20px}
 <div class="card">
   <h2>🔍 輸入姓名查詢</h2>
   <form class="row" id="f" autocomplete="off">
-    <input id="q" placeholder="輸入姓名（打兩個字即可）" enterkeyhint="search">
+    <input id="q" placeholder="輸入姓名" enterkeyhint="search">
     <button type="button" id="mic" class="mic" hidden aria-label="語音輸入">🎤</button>
     <button>查詢</button>
   </form>
-  <div class="hint">領證代表、全勤、前三名、致詞代表 → 請至 <b>6 樓</b>報到</div>
+  <div class="hint">打兩個字或按 🎤 說出姓名即可查詢<br>領證代表、全勤、前三名、致詞代表 → 請至 <b>6 樓</b>報到</div>
   <div id="res"></div>
 </div>
 
@@ -176,7 +176,7 @@ if (SR) {
       }
     };
     rec.onerror = e => { if (e.error === "not-allowed") alert("請允許使用麥克風，或改用打字輸入。"); };
-    rec.onend = () => { mic.classList.remove("on"); $("#q").placeholder = "輸入姓名（打兩個字即可）"; rec = null; };
+    rec.onend = () => { mic.classList.remove("on"); $("#q").placeholder = "輸入姓名"; rec = null; };
     rec.start();
   };
 }
