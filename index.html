@@ -49,6 +49,9 @@ tr.hl td{background:#fff1c9}
 .sch div{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .sch div span:first-child{color:var(--red2);font-weight:700;white-space:nowrap;min-width:92px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mic{background:#fff;border:2px solid var(--red2);padding:0 12px;font-size:22px}
+.mic.on{background:var(--red2);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(179,38,30,.25)}}
 .chip{background:#fff;color:var(--red2);border:2px solid var(--red2);padding:8px 16px;font-size:18px}
 footer{text-align:center;font-size:13px;color:#9a8d82;margin-top:20px}
 </style>
@@ -65,6 +68,7 @@ footer{text-align:center;font-size:13px;color:#9a8d82;margin-top:20px}
   <h2>🔍 輸入姓名查詢</h2>
   <form class="row" id="f" autocomplete="off">
     <input id="q" placeholder="輸入姓名（打兩個字即可）" enterkeyhint="search">
+    <button type="button" id="mic" class="mic" hidden aria-label="語音輸入">🎤</button>
     <button>查詢</button>
   </form>
   <div class="hint">領證代表、全勤、前三名、致詞代表 → 請至 <b>6 樓</b>報到</div>
@@ -144,6 +148,38 @@ $("#q").addEventListener("input", () => {
   else if (q.length >= 3) show(q);
   else r.innerHTML = `<div class="hint" style="margin-top:12px">尚無符合的名字，請繼續輸入完整姓名…</div>`;
 });
+// 語音輸入（Chrome / Safari 支援；不支援的瀏覽器不顯示按鈕）
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  const mic = $("#mic"); mic.hidden = false;
+  let rec = null;
+  // 語音辨識常把姓名辨成同音字：找不到時，改列出相同字數最多的名字
+  function similar(t){
+    const sc = NAMES.map(n => [n, [...new Set(n)].filter(c => t.includes(c)).length]).filter(x => x[1] >= 2);
+    sc.sort((a, b) => b[1] - a[1]);
+    return sc.slice(0, 6).map(x => x[0]);
+  }
+  mic.onclick = () => {
+    if (rec) { rec.stop(); return; }
+    rec = new SR(); rec.lang = "zh-TW"; rec.interimResults = false; rec.maxAlternatives = 5;
+    mic.classList.add("on"); $("#q").value = ""; $("#q").placeholder = "請說出姓名…";
+    rec.onresult = e => {
+      const alts = [...e.results[0]].map(a => norm(a.transcript).replace(/[，。、？！,.?!]/g, "").replace(/學長$/, ""));
+      const hit = alts.find(t => P[t]) || alts.find(t => t.length >= 2 && find(t).length);
+      const t = hit || alts[0];
+      $("#q").value = t;
+      $("#q").dispatchEvent(new Event("input"));
+      if (!hit) {
+        const s = similar(alts.join(""));
+        if (s.length) $("#res").innerHTML = `<div class="hint" style="margin-top:12px">聽到「${esc(t)}」，是不是以下這位？</div><div class="chips">` +
+          s.map(n => `<button type="button" class="chip" data-n="${esc(n)}">${esc(n)}</button>`).join("") + `</div>`;
+      }
+    };
+    rec.onerror = e => { if (e.error === "not-allowed") alert("請允許使用麥克風，或改用打字輸入。"); };
+    rec.onend = () => { mic.classList.remove("on"); $("#q").placeholder = "輸入姓名（打兩個字即可）"; rec = null; };
+    rec.start();
+  };
+}
 $("#res").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) pick(b.dataset.n); });
 
 $("#f").onsubmit = e => {
